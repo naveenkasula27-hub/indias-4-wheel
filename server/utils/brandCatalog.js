@@ -107,13 +107,21 @@ const BRAND_CATALOG = {
     basePrice: 4500000, luxury: true,
     models: { XC40: 4500000, XC60: 6500000, XC90: 9500000, S90: 6200000 },
   },
+  // Checked against real ex-showroom ranges (Autocar India, Nov 2025):
+  // C3 ~4.95-10.19L, C3 Aircross ~8.49-14.40L, eC3 ~11.99-13.26L, Basalt
+  // ~8.15-13.94L. eC3/Basalt were already accurate; C3 and C3 Aircross
+  // were meaningfully underpriced.
   Citroen: {
     basePrice: 900000, resaleTier: 'weak',
-    models: { C3: 650000, 'C3 Aircross': 1000000, 'eC3': 1300000, Basalt: 1100000 },
+    models: { C3: 680000, 'C3 Aircross': 1150000, 'eC3': 1300000, Basalt: 1100000 },
   },
+  // Checked against real ex-showroom prices: Atto3 ~24.99-33.99L (mid
+  // ~29.5L), Seal ~41-53.15L (mid ~47L) — both were priced at roughly
+  // their cheapest trim rather than a representative mid price. e6's
+  // figure (~29.15L per Team-BHP) already closely matched.
   BYD: {
     basePrice: 2500000,
-    models: { Atto3: 2500000, Seal: 4100000, 'e6': 3000000 },
+    models: { Atto3: 2950000, Seal: 4700000, 'e6': 3000000 },
   },
   'Land Rover': {
     basePrice: 7500000, luxury: true,
@@ -127,17 +135,31 @@ const BRAND_CATALOG = {
     basePrice: 550000, resaleTier: 'weak',
     models: { Beat: 400000, Spark: 400000, Cruze: 900000, Tavera: 700000 },
   },
+  // Checked against last-recorded ex-showroom prices before Nissan
+  // discontinued the Datsun brand in India (2022): GO ~3.75L, redi-GO
+  // ~3.83-4.96L. GO+ (the 7-seat variant) has no published figure found;
+  // kept proportionally above GO as it always launched at a premium.
   Datsun: {
     basePrice: 450000, resaleTier: 'weak',
-    models: { GO: 400000, 'GO+': 450000, redi_GO: 350000 },
+    models: { GO: 380000, 'GO+': 470000, redi_GO: 420000 },
   },
+  // No current market listings found for these — Fiat exited India in
+  // 2018 and is barely documented online anymore. Adjusted from general
+  // knowledge of final-year pricing (Linea/Avventura were meaningfully
+  // pricier than a base hatchback); Punto was already roughly accurate.
+  // Least-verified of the 5 brands checked — flag to re-verify if a
+  // Fiat submission ever actually comes through "sell my car".
   Fiat: {
     basePrice: 600000, resaleTier: 'weak',
-    models: { Punto: 550000, Linea: 650000, Avventura: 700000 },
+    models: { Punto: 550000, Linea: 750000, Avventura: 800000 },
   },
+  // Checked against Autocar India's Sept 2025 price table: D-Max V-Cross
+  // ~16.54-24.09L, MU-X ~36.99-40.39L (an older Feb-2025 listing of
+  // 37-40.70L for MU-X corroborates this). MUX was meaningfully
+  // underpriced; D-Max and V-Cross were already reasonably close.
   Isuzu: {
     basePrice: 1600000, resaleTier: 'weak',
-    models: { 'D-Max': 1600000, MUX: 3300000, 'V-Cross': 2000000 },
+    models: { 'D-Max': 1750000, MUX: 3850000, 'V-Cross': 2000000 },
   },
 };
 
