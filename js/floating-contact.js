@@ -1,11 +1,9 @@
 // Floating WhatsApp + Call buttons, injected on every page that includes
 // this script — one place to update the number instead of 13 copies of
-// the same HTML. Uses the same placeholder number already shown on
-// contact.html (+91 90000 00000) — replace both there and here with the
-// real business number before going live.
+// the same HTML. Kept in sync with the number shown on contact.html.
 (function () {
-  const PHONE_DISPLAY = '+91 90000 00000';
-  const PHONE_E164 = '919000000000'; // no + or spaces, as wa.me/tel: expect
+  const PHONE_DISPLAY = '+91 77290 69137';
+  const PHONE_E164 = '917729069137'; // no + or spaces, as wa.me/tel: expect
 
   const wrap = document.createElement('div');
   wrap.className = 'floating-contact';
