@@ -1,7 +1,9 @@
 {
   "rewrites": [
     { "source": "/admin", "destination": "/admin/login.html" },
-    { "source": "/admin/", "destination": "/admin/login.html" }
+    { "source": "/admin/", "destination": "/admin/login.html" },
+    { "source": "/dashboard", "destination": "/admin/login.html" },
+    { "source": "/dashboard/", "destination": "/admin/login.html" }
   ],
   "headers": [
     {
