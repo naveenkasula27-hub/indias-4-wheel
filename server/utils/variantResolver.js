@@ -8,9 +8,9 @@ const { getBasePrice, getVariantMultiplier, onRoadMultiplier } = require('./bran
 // for the same reason the on-road premium is never applied to valuation
 // math elsewhere: it was calibrated against real resale listings using
 // that ex-showroom-equivalent anchor.
-async function resolveVariantMultiplier(brand, model, variant) {
+async function resolveVariantMultiplier(brand, model, variant, owner) {
   if (!variant) return 1;
-  const override = await VariantOverride.findOne({ brand, model, variant });
+  const override = await VariantOverride.findOne({ brand, model, variant, owner });
   if (!override) return getVariantMultiplier(brand, model, variant);
 
   const basePrice = getBasePrice(brand, model);

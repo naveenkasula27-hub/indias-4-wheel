@@ -21,9 +21,15 @@
       </svg>
     </div>
     <h1>Owner Dashboard</h1>
-    <p class="login-sub">India's 4 Wheel — admin access only</p>
+    <p class="login-sub">India's 4 Wheel — try the dashboard, or log in as the owner</p>
 
-    <form id="loginForm">
+    <div class="admin-auth-tabs">
+      <button type="button" class="admin-auth-tab active" data-form="login">Log In</button>
+      <button type="button" class="admin-auth-tab" data-form="signup">Sign Up</button>
+      <button type="button" class="admin-auth-tab" data-form="otp">Mobile OTP</button>
+    </div>
+
+    <form id="loginForm" class="admin-auth-form active">
       <label>Email
         <input type="email" id="email" required placeholder="owner@indias4wheel.com">
       </label>
@@ -32,6 +38,39 @@
       </label>
       <p class="login-error" id="loginError" style="display:none;"></p>
       <button type="submit" class="btn-admin-primary">Log In</button>
+    </form>
+
+    <form id="signupForm" class="admin-auth-form">
+      <p class="login-sub" style="margin:0 0 4px;">Create a free demo account — your own private sandbox dashboard, separate from the live site.</p>
+      <label>Name
+        <input type="text" id="suName" required placeholder="Your name">
+      </label>
+      <label>Email
+        <input type="email" id="suEmail" required placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input type="password" id="suPassword" required minlength="8" placeholder="At least 8 characters">
+      </label>
+      <p class="login-error" id="signupError" style="display:none;"></p>
+      <button type="submit" class="btn-admin-primary">Create Demo Account</button>
+    </form>
+
+    <form id="otpForm" class="admin-auth-form">
+      <p class="login-sub" style="margin:0 0 4px;">Log in with mobile OTP — also creates a free demo sandbox on first use.</p>
+      <label>Mobile Number
+        <input type="tel" id="otpPhone" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+      </label>
+      <button type="button" class="btn-admin-outline" id="sendOtpBtn">Send OTP</button>
+
+      <div id="otpCodeField" style="display:none;">
+        <label>Enter OTP
+          <input type="text" id="otpCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+        </label>
+        <p id="otpDevNotice" class="login-sub" style="display:none;background:#F4F6FA;padding:8px 10px;border-radius:7px;"></p>
+        <button type="submit" class="btn-admin-primary">Verify & Log In</button>
+        <button type="button" class="btn-admin-outline" id="resendOtpBtn">Resend OTP</button>
+      </div>
+      <p class="login-error" id="otpError" style="display:none;"></p>
     </form>
   </div>
   <script src="config.js"></script>

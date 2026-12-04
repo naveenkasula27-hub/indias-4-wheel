@@ -6,20 +6,23 @@ const { checkEligibility } = require('../utils/loan');
 const { getBasePrice } = require('../utils/brandCatalog');
 const PriceOverride = require('../models/PriceOverride');
 const { resolveVariantMultiplier } = require('../utils/variantResolver');
+const { getPrimaryAdminId } = require('../utils/primaryAdmin');
 
 const router = express.Router();
 
-// Public: customer submits a "sell my car" request
+// Public: customer submits a "sell my car" request — always goes to the
+// real business owner's dashboard, never a demo sandbox.
 router.post('/', async (req, res) => {
   const { name, phone, email, city, brand, model, variant, year, km, fuel, owners, monthlyIncome } = req.body;
   if (!name || !phone || !city || !brand || !model || !year || km == null || !fuel) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
-  const override = await PriceOverride.findOne({ brand, model });
+  const ownerId = await getPrimaryAdminId();
+  const override = await PriceOverride.findOne({ brand, model, owner: ownerId });
   let basePriceOverride = override ? override.basePrice : getBasePrice(brand, model);
   if (variant) {
-    const variantMultiplier = await resolveVariantMultiplier(brand, model, variant);
+    const variantMultiplier = await resolveVariantMultiplier(brand, model, variant, ownerId);
     basePriceOverride = Math.round((basePriceOverride * variantMultiplier) / 1000) * 1000;
   }
   const valuationResult = estimateValuation({ brand, model, year, km, fuel, owners, city, basePriceOverride });
@@ -37,6 +40,7 @@ router.post('/', async (req, res) => {
   }
 
   const lead = await Lead.create({
+    owner: ownerId,
     name, phone, email, city, brand, model, variant, year, km, fuel, owners,
     valuation: valuationResult.estimate,
     loanEligibility,
@@ -45,21 +49,22 @@ router.post('/', async (req, res) => {
   res.status(201).json({ lead, valuation: valuationResult });
 });
 
-// Owner-only: view and manage leads
+// Owner-only: view and manage leads — scoped to the logged-in admin's own
+// sandbox or real data.
 router.get('/', requireAuth, async (req, res) => {
-  const leads = await Lead.find().sort({ createdAt: -1 });
+  const leads = await Lead.find({ owner: req.admin.id }).sort({ createdAt: -1 });
   res.json(leads);
 });
 
 router.put('/:id', requireAuth, async (req, res) => {
   const update = { ...req.body };
   if (update.actualSoldPrice) {
-    const lead = await Lead.findById(req.params.id);
+    const lead = await Lead.findOne({ _id: req.params.id, owner: req.admin.id });
     if (lead) {
       update.priceDriftPct = ((update.actualSoldPrice - lead.valuation) / update.actualSoldPrice) * 100;
     }
   }
-  const lead = await Lead.findByIdAndUpdate(req.params.id, update, { new: true });
+  const lead = await Lead.findOneAndUpdate({ _id: req.params.id, owner: req.admin.id }, update, { new: true });
   if (!lead) return res.status(404).json({ error: 'Not found' });
   res.json(lead);
 });
@@ -69,8 +74,9 @@ router.put('/:id', requireAuth, async (req, res) => {
 // the Valuation Pricing overrides can be corrected with real evidence
 // instead of guesswork.
 router.get('/drift-report', requireAuth, async (req, res) => {
+  const mongoose = require('mongoose');
   const rows = await Lead.aggregate([
-    { $match: { actualSoldPrice: { $ne: null } } },
+    { $match: { owner: new mongoose.Types.ObjectId(req.admin.id), actualSoldPrice: { $ne: null } } },
     {
       $group: {
         _id: { brand: '$brand', model: '$model' },
@@ -101,7 +107,7 @@ router.get('/drift-report', requireAuth, async (req, res) => {
 
 // Owner-only: run/re-run a loan eligibility check on an existing lead
 router.put('/:id/eligibility', requireAuth, async (req, res) => {
-  const lead = await Lead.findById(req.params.id);
+  const lead = await Lead.findOne({ _id: req.params.id, owner: req.admin.id });
   if (!lead) return res.status(404).json({ error: 'Not found' });
 
   const { monthlyIncome, existingEmis, employmentType, creditScoreBand, tenureMonths } = req.body;

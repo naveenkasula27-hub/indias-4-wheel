@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 
 const testDriveSchema = new mongoose.Schema(
   {
+    owner: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin' },
     name: { type: String, required: true },
     phone: { type: String, required: true },
     carId: { type: mongoose.Schema.Types.ObjectId, ref: 'Car', required: true },

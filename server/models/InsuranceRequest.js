@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 
 const insuranceRequestSchema = new mongoose.Schema(
   {
+    owner: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin' },
     requestCode: { type: String, required: true, unique: true },
     name: { type: String, required: true },
     email: { type: String, required: true },

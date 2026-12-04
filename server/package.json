@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "seed": "node utils/seed.js"
+    "seed": "node utils/seed.js",
+    "create-admin": "node utils/createAdmin.js",
+    "migrate-ownership": "node utils/migrateOwnership.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

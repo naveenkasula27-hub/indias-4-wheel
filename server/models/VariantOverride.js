@@ -7,6 +7,7 @@ const mongoose = require('mongoose');
 // since that's the only number that's ever shown to a customer.
 const variantOverrideSchema = new mongoose.Schema(
   {
+    owner: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin' },
     brand: { type: String, required: true },
     model: { type: String, required: true },
     variant: { type: String, required: true },
@@ -15,6 +16,6 @@ const variantOverrideSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-variantOverrideSchema.index({ brand: 1, model: 1, variant: 1 }, { unique: true });
+variantOverrideSchema.index({ owner: 1, brand: 1, model: 1, variant: 1 }, { unique: true });
 
 module.exports = mongoose.model('VariantOverride', variantOverrideSchema);

@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 // no override exists for a brand+model.
 const priceOverrideSchema = new mongoose.Schema(
   {
+    owner: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin' },
     brand: { type: String, required: true },
     model: { type: String, required: true },
     basePrice: { type: Number, required: true },
@@ -12,6 +13,6 @@ const priceOverrideSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-priceOverrideSchema.index({ brand: 1, model: 1 }, { unique: true });
+priceOverrideSchema.index({ owner: 1, brand: 1, model: 1 }, { unique: true });
 
 module.exports = mongoose.model('PriceOverride', priceOverrideSchema);

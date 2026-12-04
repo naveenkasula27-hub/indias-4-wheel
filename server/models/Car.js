@@ -2,6 +2,10 @@ const mongoose = require('mongoose');
 
 const carSchema = new mongoose.Schema(
   {
+    // Which admin account this listing belongs to. The public site only
+    // ever shows the primary (non-demo) owner's cars — see
+    // utils/primaryAdmin.js — so a demo sign-up's sandbox never leaks in.
+    owner: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin' },
     name: { type: String, required: true },
     brand: { type: String, required: true },
     model: { type: String, required: true },

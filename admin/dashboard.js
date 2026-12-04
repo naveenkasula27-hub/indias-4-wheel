@@ -2,6 +2,9 @@ const token = localStorage.getItem('i4w_admin_token');
 if (!token) window.location.href = 'login.html';
 
 document.getElementById('adminName').textContent = localStorage.getItem('i4w_admin_name') || 'Owner';
+if (localStorage.getItem('i4w_admin_is_demo')) {
+  document.getElementById('demoBanner').style.display = 'block';
+}
 
 function authHeaders() {
   return { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
@@ -60,9 +63,8 @@ document.getElementById('logoutBtn').addEventListener('click', () => {
 
 // --- Inventory ---
 async function loadCars() {
-  const cars = await api('/cars?status=all').catch(() => []);
-  const all = await fetch(`${API_BASE}/cars`).then((r) => r.json()).catch(() => []);
-  renderCars(all);
+  const cars = await api('/cars/mine/all').catch(() => []);
+  renderCars(cars);
 }
 
 function renderCars(cars) {

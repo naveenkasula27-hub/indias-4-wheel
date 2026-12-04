@@ -2,13 +2,15 @@ const express = require('express');
 const Car = require('../models/Car');
 const { requireAuth } = require('../middleware/auth');
 const { listBrands, listModels } = require('../utils/brandCatalog');
+const { getPrimaryAdminId } = require('../utils/primaryAdmin');
 
 const router = express.Router();
 
-// Public: browse cars
+// Public: browse cars — always the real business owner's listings, never a
+// demo sandbox's, regardless of who else has signed up to try the dashboard.
 router.get('/', async (req, res) => {
   const { brand, bodyType, fuel, minPrice, maxPrice, q, sort } = req.query;
-  const filter = { status: 'available' };
+  const filter = { status: 'available', owner: await getPrimaryAdminId() };
   if (brand) filter.brand = brand;
   if (bodyType) filter.bodyType = bodyType;
   if (fuel) filter.fuel = fuel;
@@ -34,25 +36,32 @@ router.get('/catalog/models/:brand', (req, res) => {
 });
 
 router.get('/:id', async (req, res) => {
-  const car = await Car.findById(req.params.id);
+  const car = await Car.findOne({ _id: req.params.id, owner: await getPrimaryAdminId() });
   if (!car) return res.status(404).json({ error: 'Not found' });
   res.json(car);
 });
 
-// Owner-only: manage inventory
+// Owner-only: manage inventory — scoped to whichever admin is logged in
+// (the real owner, or a demo sign-up's own sandbox).
+router.get('/mine/all', requireAuth, async (req, res) => {
+  const cars = await Car.find({ owner: req.admin.id }).sort({ createdAt: -1 });
+  res.json(cars);
+});
+
 router.post('/', requireAuth, async (req, res) => {
-  const car = await Car.create(req.body);
+  const car = await Car.create({ ...req.body, owner: req.admin.id });
   res.status(201).json(car);
 });
 
 router.put('/:id', requireAuth, async (req, res) => {
-  const car = await Car.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  const { owner, ...update } = req.body;
+  const car = await Car.findOneAndUpdate({ _id: req.params.id, owner: req.admin.id }, update, { new: true });
   if (!car) return res.status(404).json({ error: 'Not found' });
   res.json(car);
 });
 
 router.delete('/:id', requireAuth, async (req, res) => {
-  await Car.findByIdAndDelete(req.params.id);
+  await Car.findOneAndDelete({ _id: req.params.id, owner: req.admin.id });
   res.json({ ok: true });
 });
 
