@@ -2,7 +2,7 @@ function enterDashboard(token, admin) {
   localStorage.setItem('i4w_admin_token', token);
   localStorage.setItem('i4w_admin_name', admin.name);
   localStorage.setItem('i4w_admin_is_demo', admin.isDemo ? '1' : '');
-  window.location.href = 'dashboard.html';
+  window.location.href = '/admin/dashboard.html';
 }
 
 document.querySelectorAll('.admin-auth-tab').forEach((tab) => {
