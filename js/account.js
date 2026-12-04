@@ -14,6 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const forgotLink = document.getElementById('forgotToOtp');
+  if (forgotLink) {
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelector('.account-tab[data-form="otp"]').click();
+    });
+  }
+
   function saveSession(token, customer) {
     localStorage.setItem('i4w_customer_token', token);
     localStorage.setItem('i4w_customer_name', customer.name);
