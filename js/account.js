@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Login failed');
       saveSession(data.token, data.customer);
-      window.location.reload();
+      window.location.href = 'index.html';
     } catch (err) {
       errorEl.textContent = err.message;
       errorEl.style.display = 'block';
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Sign up failed');
       saveSession(data.token, data.customer);
-      window.location.reload();
+      window.location.href = 'index.html';
     } catch (err) {
       errorEl.textContent = err.message;
       errorEl.style.display = 'block';
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Verification failed');
       saveSession(data.token, data.customer);
-      window.location.reload();
+      window.location.href = 'index.html';
     } catch (err) {
       errorEl.textContent = err.message;
       errorEl.style.display = 'block';
